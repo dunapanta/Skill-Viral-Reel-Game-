@@ -1,0 +1,18 @@
+{
+  "accentColor": "#16465A",
+  "appUrl": "swipe2play.app",
+  "captionHook": "a TikTok where every video is a game",
+  "captionA": "this one is a cozy fishing game",
+  "captionB": "the deeper you go, the weirder the fish",
+  "ctaLine": "play it free",
+  "fps": 30,
+  "gameTitle": "Whisker Depths",
+  "hookDurationInFrames": 93,
+  "hookVideoSrc": "https://<presigned-or-local-http-url>/hook.mp4",
+  "gameplayADurationInFrames": 150,
+  "gameplayAVideoSrc": "https://<presigned-or-local-http-url>/gameplay-bright.mp4",
+  "gameplayBDurationInFrames": 150,
+  "gameplayBVideoSrc": "https://<presigned-or-local-http-url>/gameplay-deep.mp4",
+  "musicAudioSrc": "",
+  "voiceoverAudioSrc": "https://<presigned-url>/voiceover.mp3"
+}
