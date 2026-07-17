@@ -1,38 +1,49 @@
-# viral-game-reels-skill
+# Skill-Viral-Reel-Game
 
-**Skill para agentes de IA** (Claude Code, Codex, etc.): crear y automatizar reels virales de juegos móviles (TikTok / Instagram Reels / YouTube Shorts) con **Remotion + ElevenLabs + OpenAI**, replicable para **cualquier juego** a partir de un clip de hook + 1–2 clips de gameplay.
+**AI-agent skill** (Claude Code, Codex, or any coding agent): build and automate **viral short-form game reels** (TikTok / Instagram Reels / YouTube Shorts) with **Remotion + ElevenLabs + OpenAI** — replicable for **any game** from just a hook clip + 1–2 raw gameplay clips.
 
-Cubre el pipeline completo: investigación de viralidad → elección de formato por género → guión y captions con OpenAI → voz, música y SFX con ElevenLabs → composición Remotion parametrizada → render en Lambda → verificación → captions por plataforma → publicación programada con cron.
+It covers the full pipeline: virality research → format selection by genre → AI script and captions (OpenAI) → voice, music and SFX (ElevenLabs) → parameterized Remotion composition → cloud render (Remotion Lambda) → mandatory verification → per-platform captions → scheduled auto-publishing with a cron.
 
-## Cómo usarla
+## How to use it
 
-**Como agente**: lee [SKILL.md](SKILL.md) completo y sigue sus referencias según el paso en que estés. Las verificaciones no son opcionales.
+**As an agent**: read [SKILL.md](SKILL.md) end-to-end, then open the reference that matches your current step. The verification gates are not optional.
 
-**Como Claude Code skill**: copia el repo a `.claude/skills/viral-game-reels/` en tu proyecto (o clónalo ahí). El frontmatter de `SKILL.md` ya tiene el formato de skill.
+**As a Claude Code skill**: clone the repo into your project's skills folder — the `SKILL.md` frontmatter already follows the Claude Code skill format:
 
 ```bash
-git clone https://github.com/dunapanta/viral-game-reels-skill .claude/skills/viral-game-reels
+git clone https://github.com/dunapanta/Skill-Viral-Reel-Game- .claude/skills/viral-game-reels
 ```
 
-**Con Codex u otro agente**: pásale la ruta del repo y pídele "read SKILL.md and follow it to build template X for game Y".
+**With Codex or any other agent**: point it at the repo and prompt: *"Read SKILL.md and follow it to build reel template X for game Y."*
 
-## Estructura
+## Structure
 
 ```
-SKILL.md                        ← punto de entrada: reglas, anatomía, flujo, gotchas, checklist
+SKILL.md                        ← entry point: the 8 virality rules, template anatomy,
+                                   genre→format table, pipeline summary, production gotchas,
+                                   and the mandatory verification checklist
 references/
-  virality-rules.md             ← investigación: retención, taxonomía de hooks, registros por género
-  pipeline.md                   ← arquitectura de automatización (data model, endpoints, cron)
-  remotion-patterns.md          ← recetas de código: captions cinéticas, zooms, CTA, audio, verificación
-  audio-elevenlabs.md           ← música/SFX/voz: endpoints exactos, prompts, targets de volumen
-  script-openai.md              ← prompts de guión y captions por plataforma
-  publishing.md                 ← publicar en FB/IG/YT/X + scheduling + loop de métricas
+  virality-rules.md             ← research: retention mechanics, 9-hook taxonomy,
+                                   cozy vs chaos style registers, safe zones, the CTA formula
+  pipeline.md                   ← automation architecture: GameContext data model, media
+                                   assets, template registry, render flow, scheduling + cron
+  remotion-patterns.md          ← code recipes: kinetic captions (2 registers), zooms, slams,
+                                   transitions, audio mixing, verification commands, deploy
+  audio-elevenlabs.md           ← music / SFX / voiceover: exact endpoints, mood prompts,
+                                   music→sound-generation fallback, loudness targets
+  script-openai.md              ← reel-script and per-platform caption prompts + parsing guards
+  publishing.md                 ← FB / IG / YT / X mechanics (IG async containers, YT resumable
+                                   upload), idempotent scheduling cron, A/B metrics loop
 examples/
-  CozyDiveTemplate.tsx          ← composición de referencia funcionando (registro cozy)
-  render-props.example.json     ← shape exacto de props del render
-  reference-implementation.md   ← mapa de dónde vive todo en Portfolio-du / Portfolio-API
+  CozyDiveTemplate.tsx          ← a real, production-tested composition (cozy register)
+  render-props.example.json     ← the exact props shape the render pipeline sends
+  reference-implementation.md   ← map of where everything lives in the original repos
 ```
 
-## Origen
+## What "replicable for any game" means
 
-Extraída del sistema en producción de [Swipe2Play](http://swipe2play.app/) (julio 2026): 3 templates implementados, renders en Remotion Lambda (~$0.02/reel) y publicación automática programada en Facebook, Instagram y YouTube. Sin secretos ni URLs privadas: todo lo sensible se referencia vía env/SSM de cada proyecto.
+One structured **GameContext** record (title, theme, mechanics, hook angles, accent color…) plus uploaded clips is the entire input. From there the pipeline picks the style register by genre (cozy vs chaos), writes a game-specific script, voices it, mixes bundled AI music, renders a 13–16 s vertical reel, and schedules it to Facebook, Instagram and YouTube with AI-written platform captions — about **$0.03 per reel** all-in.
+
+## Origin
+
+Extracted from the production system behind [Swipe2Play](http://swipe2play.app/) (July 2026): 3 templates live, Remotion Lambda renders (~$0.02/reel), scheduled auto-publishing to Facebook, Instagram and YouTube, and every production gotcha we hit documented (S3 site redeploys, DynamoDB reserved words, transient Lambda chunk failures, presigned-URL expiry, emoji font coverage). No secrets or private URLs — everything sensitive is referenced via each project's env/SSM.
